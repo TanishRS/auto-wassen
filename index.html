@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F1E9" />
+    <meta
+      name="description"
+      content="Auto Wassen — Premium car washing, polishing, ceramic coating and detailing in Kharghar, Navi Mumbai. Since 2014."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Auto Wassen — Showroom shine. Kharghar.</title>
+
+    <style>
+      html, body { background:#F4F1E9; }
+      /* Splash — small car driving across, label below */
+      #aw-loader{
+        position:fixed; inset:0; z-index:9999;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+        background:
+          radial-gradient(ellipse at center, rgba(30,94,255,0.10) 0%, rgba(244,241,233,0) 60%),
+          #F4F1E9;
+        transition: opacity .55s ease;
+      }
+      #aw-loader .aw-road{
+        position:relative; width:min(420px, 78vw); height:38px;
+        border-radius:999px; background:#FBFAF5; border:1px solid #EAE5D5;
+        overflow:hidden;
+      }
+      #aw-loader .aw-road::before{
+        content:""; position:absolute; left:0; right:0; top:50%; height:2px;
+        background-image: linear-gradient(90deg, #181E2A 50%, transparent 50%);
+        background-size: 18px 2px; transform: translateY(-50%);
+        opacity:.45;
+      }
+      #aw-loader .aw-car{
+        position:absolute; top:50%; left:0;
+        transform: translate(-110%, -50%);
+        animation: aw-drive 1.5s cubic-bezier(.22,1,.36,1) infinite;
+      }
+      #aw-loader .aw-mark{
+        font-family:'Anton', sans-serif; font-size:34px; letter-spacing:.04em;
+        color:#0B0F17; line-height:1;
+      }
+      #aw-loader .aw-mark em{
+        font-family:'Instrument Serif', serif; font-style:italic;
+        font-weight:400; color:#1E5EFF;
+      }
+      #aw-loader .aw-sub{
+        font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.32em;
+        color:#566076; text-transform:uppercase;
+      }
+      @keyframes aw-drive {
+        0%   { transform: translate(-110%, -50%); }
+        70%  { transform: translate(420%, -50%); }
+        100% { transform: translate(420%, -50%); }
+      }
+      @media (prefers-reduced-motion: reduce){
+        #aw-loader .aw-car { animation: none; transform: translate(150%, -50%); }
+      }
+    </style>
+  </head>
+  <body class="bg-paper-200 text-ink-950">
+    <div id="aw-loader" aria-hidden="true">
+      <div class="aw-mark">AUTO <em>wassen</em></div>
+      <div class="aw-road">
+        <svg class="aw-car" width="58" height="26" viewBox="0 0 58 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 18h2l3-8c.7-2 2.4-3 4.5-3h22c2 0 3.6 1 4.6 2.6L43 18h6c1.6 0 3 1.4 3 3v2H3v-3a2 2 0 0 1 0-2z" fill="#1E5EFF"/>
+          <path d="M14 11l-2.5 6h13V11H14zm12 0v6h17l-2.5-5c-.6-1-1.5-1-2-1H26z" fill="#9CBEFF"/>
+          <circle cx="15" cy="22" r="3.5" fill="#0B0F17"/>
+          <circle cx="15" cy="22" r="1.4" fill="#F4F1E9"/>
+          <circle cx="43" cy="22" r="3.5" fill="#0B0F17"/>
+          <circle cx="43" cy="22" r="1.4" fill="#F4F1E9"/>
+        </svg>
+      </div>
+      <div class="aw-sub">since 2014 · kharghar</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
